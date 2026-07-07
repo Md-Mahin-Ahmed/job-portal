@@ -1,0 +1,17 @@
+
+ <div class="sidebar">
+    <h2>Edexcel Company</h2>
+     {% if request.user.user_type == "Employee" %}      
+    <a href="{% url 'addJob' %}">Add Job</a>
+    <a href="{% url 'jobList' %}">Job List</a> 
+    
+    <a href="{% url 'applicationList' %}">Application List</a>
+    {% endif %}
+      
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    {% if request.user.user_type != "Employee" %}
+    <a href="{% url 'myApplications' %}">My Applications</a>
+    {% endif %}
+    <a href="{% url 'changePassword' %}">Change Password</a>
+    <a href="{% url 'logout' %}">Logout</a>
+  </div>

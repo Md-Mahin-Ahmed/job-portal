@@ -1,0 +1,43 @@
+{% extends 'base/navbar.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | MyProject</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div class="container">
+    <div class="card">
+      <h2>Register</h2>
+      <form action="" method="post"> 
+        {% csrf_token %}
+        <select name="user_type" id="">
+          <option value="Employee">Employee</option>
+          <option value="Applicants">Applicants</option>
+        </select>
+        <input type="text" name="username" placeholder="User Name" required>
+        <input type="text" name="full_name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+        <button type="submit">Register</button>
+      </form>
+      <p style="text-align:center; margin-top:1rem;">
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+  
+{% endblock body %}
+
+

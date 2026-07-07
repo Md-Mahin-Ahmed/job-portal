@@ -1,0 +1,59 @@
+{% extends 'base/navbar.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Application List | MyProject</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <div class="container">
+    <div class=" application-list-card">
+      <h2>Job Applications</h2>
+
+      <table class="application-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Application For(Company)</th>
+            <th>Title</th>
+            <th>Position</th>
+            <th>Applicant Name</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+            
+            {% for i in myApplication_data %}
+                
+            
+                
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.company_name}} </td>
+            <td>{{i.job_name}} </td>
+            <td>{{i.jon_position}} </td>
+            <td>{{i.fullname}}</td>
+            <td> {{i.email}}</td>
+            
+            <td><span class="status pending">{{i.status}}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+</body>
+</html>
+
+  
+{% endblock body %}
+

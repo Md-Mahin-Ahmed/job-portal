@@ -1,0 +1,56 @@
+{% extends 'base/navbar.html' %}
+{% block body %}
+  
+ 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Circular Dashboard</title>
+  <style>
+    
+  </style>
+</head>
+<body>
+
+
+  <div class="main">
+    <div class="header">
+      <h1>Job Circulars</h1>
+      <div class="search-bar">
+        🔍
+        <input type="text" placeholder="Search jobs...">
+      </div>
+    </div>
+
+    <div class="job-list">
+       {% for i in jobList %}
+     
+      <div class="job-card">
+        <h3>{{i.job_titel}}</h3>
+        <p><strong>Company:</strong> {{i.company_name}}</p>
+        <p><strong>Experience :</strong>{{i.experience}}</p>
+        <p><strong>Location:</strong> {{i.location}}</p>
+         <p><strong>Skills:</strong> {{i.key_skills}}</p>
+        <p><strong>Salary:</strong> {{i.salary}} / month</p>
+        <p><strong>Deadline:</strong>{{i.deadline}}</p>
+        {% if request.user.user_type != "Employee" %}
+  <a href="{% url 'applyJob' i.id %}"><button class="apply-btn">Apply Now</button></a>
+{% endif %}
+{% if request.user.user_type == "Employee" %}
+  <a href="{% url 'who_applied' i.id %}"><button class="apply-btn">View Applicants</button></a>
+{% endif %}
+      </div>
+{% endfor %}
+     
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+{% endblock body %}

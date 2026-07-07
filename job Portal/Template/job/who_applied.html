@@ -1,0 +1,69 @@
+{% extends 'base/navbar.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Application List | MyProject</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <div class="container">
+    <div class=" application-list-card">
+      <h2>Job Applications</h2>
+
+      <table class="application-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Application For(Company)</th>
+            <th>Applicants Name</th>
+            <th>Position</th>
+            <th>Applicant Name</th>
+            <th>Email</th>
+            <th>Resume</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+            
+            {% for i in job_name %}
+                
+            
+                
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.company_name}} </td>
+            <td>{{i.job_name}} </td>
+            <td>{{i.jon_position}} </td>
+            <td>{{i.fullname}}</td>
+            <td> {{i.email}}</td>
+            <td><a href="{{i.resume.url}}">Download</a></td>
+            
+            <td><span class="status pending">{{i.status}}</span></td>
+
+            <td>
+                <a class="btn btn-outline-primary" href="{% url 'shortist' i.id %}">ShortList</a>
+                <a class="btn btn-outline-danger" href="{% url 'reject' i.id %}">Reject</a>
+                <a class="btn btn-danger" href="{% url 'deleteApplication' i.id%}">Delete</a>
+
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+</body>
+</html>
+
+  
+{% endblock body %}
+

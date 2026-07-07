@@ -1,0 +1,55 @@
+{% extends 'base/navbar.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply for Job | MyProject</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div class="container">
+    <div class="card apply-job-card">
+      <h2>Job Application Form-For-{{job_id.job_titel}}</h2>
+      <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="fullname">Full Name</label>
+        <input value="{{request.user.full_name}}" type="text" id="fullname" name="fullname" placeholder="Enter your full name"  disabled>
+
+        <label for="email">Email Address</label>
+        <input value="{{request.user.email}}" type="email" id="email" name="email" placeholder="example@email.com" disabled>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+1 234 567 890" required>
+
+      
+
+        <label for="experience">Years of Experience</label>
+        <input type="number" id="experience" name="experience" min="0" placeholder="e.g., 2" required>
+
+        <label for="skills">Key Skills</label>
+        <input type="text" id="skills" name="skills" placeholder="e.g., HTML, CSS, JavaScript" required>
+
+        <label for="resume">Upload Resume (PDF only)</label>
+        <input type="file" id="resume" name="resume" accept=".pdf" required>
+
+        <label for="message">Additional Information</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write a short cover letter or message..."></textarea>
+
+        <button type="submit" class="submit-btn">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  
+</body>
+</html>
+
+
+  
+{% endblock body %}
+
+

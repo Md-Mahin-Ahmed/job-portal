@@ -1,0 +1,72 @@
+{% extends 'base/navbar.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Application List | MyProject</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <div class="container">
+    <div class=" application-list-card">
+      <h2>Job List</h2>
+
+      <table class="application-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Created By</th>
+            <th>Job Title</th>
+            <th>Company Name</th>
+            <th>Position</th>
+            <th>key_skills</th>
+            <th>Experience</th>          
+          
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+            
+            {% for i in job_data %}
+                
+               
+                  
+                
+                  
+            
+                
+          <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{request.user}}</td>
+            <td>{{i.job_titel}} </td>
+            <td>{{i.company_name}} </td>
+            <td>{{i.position}}</td>
+            <td> {{i.experience}}</td>
+            <td> {{i.key_skills}}</td>      
+           
+           
+            <td>
+                <a style="color:white" class="btn btn-primary" href="{% url 'editJob' i.id %}">Edit</a>
+              <a style="color:white" class="btn btn-warning" href="{% url 'deleteJob' i.id %}">Delete</a>
+            </td>
+          </tr>
+          
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+</body>
+</html>
+
+  
+{% endblock body %}
+

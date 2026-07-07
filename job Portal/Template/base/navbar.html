@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+    <style>
+        /* Global Styles */
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #1a237e;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 1.5em;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #c5cae9;
+      padding: 12px 15px;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: #303f9f;
+      color: #fff;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 25px 40px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 1.8em;
+      color: #1a237e;
+    }
+
+    .search-bar {
+      background: #fff;
+      padding: 10px 15px;
+      border-radius: 25px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      background: none;
+      font-size: 1em;
+      padding-left: 10px;
+      width: 200px;
+    }
+
+    /* Job cards */
+    .job-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .job-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .job-card h3 {
+      color: #1a237e;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+
+    .job-card p {
+      font-size: 0.95em;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .apply-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #1a237e;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.9em;
+      transition: 0.3s;
+    }
+
+    .apply-btn:hover {
+      background: #3949ab;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .main {
+        padding: 20px;
+      }
+    }
+
+/* Navbar */
+.navbar {
+  background-color: #273c75;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin: 0 1rem;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+/* Add Job Page Styles */
+.job-add-card {
+
+  max-width: 600px;
+  width: 100%;
+}
+
+.job-add-card label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #2f3640;
+}
+/* Application List Page Styles */
+.application-list-card {
+  max-width: 150000px;
+  width:100%;
+  overflow-x: auto;
+}
+
+.application-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.application-table th,
+.application-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.application-table th {
+  background-color: #273c75;
+  color: white;
+}
+
+.application-table tr:hover {
+  background-color: #f1f2f6;
+}
+
+.application-table a {
+  color: #273c75;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.application-table a:hover {
+  text-decoration: underline;
+}
+
+/* Status tags */
+.status {
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status.pending {
+  background-color: #e1b12c;
+}
+
+.status.accepted {
+  background-color: #44bd32;
+}
+
+.status.rejected {
+  background-color: #e84118;
+}
+
+.job-add-card input,
+.job-add-card textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+
+.job-add-card textarea {
+  resize: vertical;
+}
+
+.submit-btn {
+  margin-top: 1.5rem;
+  background-color: #273c75;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+}
+
+.submit-btn:hover {
+  background-color: #192a56;
+}
+
+/* Page Container */
+.container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  width: 800px;
+}
+
+/* Card Layout */
+.card {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+input,select {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #273c75;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #192a56;
+}
+
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #dcdde1;
+}
+
+    /* Profile Section (bottom avatar) */
+    .profile {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: #283593;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+      border: 2px solid #fff;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-info h4 {
+      font-size: 1em;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .profile-info p {
+      font-size: 0.8em;
+      color: #c5cae9;
+    }
+
+    </style>
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title></title>
+  </head>
+  <body>
+
+    {% include 'base/navs.html' %}
+    {% block body %}
+
+    
+      
+    {% endblock body %}
+
+    
+
+
+
+
+
+
+
+
+
+   
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>

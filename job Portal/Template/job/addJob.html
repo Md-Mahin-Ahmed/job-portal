@@ -1,0 +1,58 @@
+{% extends 'base/navbar.html' %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Job | MyProject</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div class="container">
+    <div class="card job-add-card">
+      <h2>Add a New Job</h2>
+      <form action=" " method="post">
+        {% csrf_token %}
+        <label for="title">Job Title</label>
+        <input type="text" id="title" name="job_titel" placeholder="e.g., Frontend Developer" required>
+
+        <label for="company">Company Name</label>
+        <input type="text" id="company" name="company_name" placeholder="e.g., TechWave Solutions" required>
+        <label for="company">Position</label>
+        <input type="text" id="company" name="position" placeholder="e.g., TechWave Solutions" required>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" placeholder="e.g., Remote or New York" required>
+
+        <label for="experience">Experience Required</label>
+        <input type="text" id="experience" name="experience" placeholder="e.g., 1–3 years" required>
+
+        <label for="skills">Key Skills</label>
+        <input type="text" id="skills" name="key_skills" placeholder="e.g., HTML, CSS, JavaScript" required>
+
+        <label for="salary">Salary Range</label>
+        <input type="text" id="salary" name="salary" placeholder="e.g., $45,000 – $60,000" required>
+
+        <label for="salary">Deadline</label>
+        <input type="date" id="salary" name="deadline" placeholder="e.g., $45,000 – $60,000" required>
+
+        <label for="description">Job Description</label>
+        <textarea id="description" name="job_descriptions" rows="5" placeholder="Describe the job role..." required></textarea>
+
+        <button type="submit" class="submit-btn">Add Job</button>
+      </form>
+    </div>
+  </div>
+
+
+</body>
+</html>
+
+
+  
+{% endblock body %}
+
+
